@@ -31,7 +31,11 @@ export async function POST(request: Request) {
   const user = await users.findOne({ username });
   if (!user || !verifyPassword(password, user.passwordHash)) {
     return NextResponse.json(
-      { error: "invalid_credentials", detail: "Username atau password salah." },
+      {
+        error: "invalid_credentials",
+        detail:
+          "Username atau password salah. Belum punya akun? Klik \"Daftar\" untuk membuat akun baru.",
+      },
       { status: 401 }
     );
   }
